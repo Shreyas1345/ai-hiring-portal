@@ -1,0 +1,116 @@
+<h2>Candidate Registration</h2>
+
+<form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+
+  <input type="text" name="first_name" placeholder="First Name" required><br><br>
+  <input type="text" name="last_name" placeholder="Last Name" required><br><br>
+
+  <input type="email" name="email" placeholder="Email" required><br><br>
+
+  <!-- PASSWORD -->
+  <input type="password" name="password" id="password"
+         placeholder="Password" required><br>
+
+  <small>
+    Password should have 8+ characters, uppercase, lowercase, number & symbol
+  </small>
+
+  <!-- POPUP -->
+  <div id="popup" style="
+      color:white;
+      background:red;
+      padding:8px;
+      border-radius:5px;
+      display:none;
+      width:220px;
+      margin-top:5px;">
+  </div>
+
+  <br>
+
+  <!-- CONFIRM PASSWORD -->
+  <input type="password" name="confirm_password" id="confirm_password"
+         placeholder="Confirm Password" required><br><br>
+
+  📸 Upload Photo:<br>
+  <input type="file" name="photo" accept="image/*"><br><br>
+
+  📱 Phone Number:<br>
+  <input type="text" name="phone" required><br><br>
+
+  🏠 Address:<br>
+  <textarea name="address" required></textarea><br><br>
+
+  Gender:<br>
+  <select name="gender" required>
+    <option value="">Select</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+  </select><br><br>
+
+  DOB:<br>
+  <input type="date" name="dob" required><br><br>
+
+  💼 Role Applying For:<br>
+  <select name="role" required>
+    <option>Full Stack Developer</option>
+    <option>Frontend Developer</option>
+    <option>Backend Developer</option>
+    <option>Data Analyst</option>
+    <option>AI/ML Engineer</option>
+    <option>DevOps Engineer</option>
+  </select><br><br>
+
+  ✍️ About Yourself:<br>
+  <textarea name="about"></textarea><br><br>
+
+  <button type="submit">Register</button>
+</form>
+
+<p>Already registered? <a href="/login">Login</a></p>
+
+<script>
+const password = document.getElementById("password");
+const popup = document.getElementById("popup");
+
+password.addEventListener("input", () => {
+    const val = password.value;
+    const errors = [];
+
+    if (val.length < 8)
+        errors.push("Minimum 8 characters");
+
+    if (!/[A-Z]/.test(val))
+        errors.push("Add uppercase letter");
+
+    if (!/[a-z]/.test(val))
+        errors.push("Add lowercase letter");
+
+    if (!/[0-9]/.test(val))
+        errors.push("Include a number");
+
+    if (!/[^A-Za-z0-9]/.test(val))
+        errors.push("Include a symbol");
+
+    if (errors.length > 0 && val.length > 0) {
+        popup.style.display = "block";
+        popup.innerHTML = errors.join("<br>");
+    } else {
+        popup.style.display = "none";
+    }
+});
+
+// CONFIRM PASSWORD CHECK
+function validateForm() {
+    const pass = document.getElementById("password").value;
+    const confirmPass = document.getElementById("confirm_password").value;
+
+    if (pass !== confirmPass) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    return true;
+}
+</script>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Technical Interview</title>
+</head>
+<body>
+
+<h2>AI Technical Interview</h2>
+
+<form method="POST">
+    {% for q in questions %}
+        <p><b>{{ loop.index }}. {{ q.question }}</b></p>
+        <textarea name="q{{ loop.index0 }}" rows="3" cols="60" required></textarea>
+        <br><br>
+    {% endfor %}
+
+    <button type="submit">Submit Interview</button>
+</form>
+
+</body>
+</html>

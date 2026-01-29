@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aptitude Test</title>
+
+    <!-- Disable right click -->
+    <script>
+        document.addEventListener("contextmenu", e => e.preventDefault());
+        document.addEventListener("copy", e => e.preventDefault());
+        document.addEventListener("paste", e => e.preventDefault());
+        document.addEventListener("cut", e => e.preventDefault());
+    </script>
+
+    <!-- Optional CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container mt-3">
+    <h2>Aptitude Test</h2>
+
+    <!-- Timer Display -->
+    <div id="timer" style="font-weight:bold; color:red; font-size:18px;"></div>
+
+    <form method="POST" action="{{ url_for('aptitude') }}" id="aptitudeForm">
+        {% for q in questions %}
+            <p><b>{{ q.question }}</b></p>
+
+            {% for opt in q.options %}
+                <label>
+                    <input type="radio" name="{{ q.question }}" value="{{ opt }}" required>
+                    {{ opt }}
+                </label><br>
+            {% endfor %}
+            <br>
+        {% endfor %}
+
+        <!-- Hidden input for tab switch count -->
+        <input type="hidden" name="tab_switches" id="tab_switches" value="0">
+
+        <button type="submit" class="btn btn-primary">Submit Test</button>
+    </form>
+</div>
+
+<!-- Timer Script -->
+<script>
+let timeLeft = 600; // 10 minutes
+const timer = setInterval(() => {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    document.getElementById("timer").innerText =
+        `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+        clearInterval(timer);
+        alert("Time up! Submitting test.");
+        document.getElementById("aptitudeForm").submit();
+    }
+}, 1000);
+</script>
+
+<!-- Tab Switch Detection & Auto-Submit -->
+<script>
+let tabSwitches = 0;
+
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+        tabSwitches++;
+        document.getElementById("tab_switches").value = tabSwitches;
+        alert(`⚠️ Tab switching detected! (${tabSwitches}/3)`);
+
+        // Auto-submit after 3 tab switches
+        if (tabSwitches >= 3) {
+            alert("You switched tabs 3 times. Test will be submitted automatically!");
+            document.getElementById("aptitudeForm").submit();
+        }
+    }
+});
+</script>
+
+</body>
+</html>
